@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elinker | Reviews</title>
+  <link rel="icon" type="image/png" href="/assets/images/favico.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/reviews.css">
+  <link rel="stylesheet" href="assets/css/toast.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <link rel="stylesheet" href="assets/css/translate.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="navbar">
+      <div class="logo"><a href="/"><span>E</span>linker</a></div>
+      <ul class="links">
+        <li><a href="/" class="active">Home</a></li>
+        <li><a href="about">About</a></li>
+        <li id="find-work-link"><a href="jobs">Find Work</a></li>
+        <li id="post-job-link"><a href="post">Post a Job</a></li>
+      </ul>
+        <!-- Language Selector -->
+<div class="language-selector">
+
+    <button class="language-toggle" type="button" onclick="toggleLanguageMenu()">
+        <span class="language-icon">🌐</span>
+        <span id="selectedLanguage">English</span>
+    </button>
+
+    <div class="language-menu" id="languageMenu">
+
+        <button type="button" onclick="translatePage('en'); selectLanguage('English')">
+            <center></center><span>English</span>
+        </button>
+
+        <button type="button" onclick="translatePage('si'); selectLanguage('සිංහල')">
+            <center></center><span>සිංහල</span>
+        </button>
+
+        <button type="button" onclick="translatePage('ta'); selectLanguage('தமிழ்')">
+            <center></center><span>தமிழ்</span>
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- Google Translate -->
+<div id="google_translate_element"></div>
+
+
+<!-- Your JavaScript -->
+<script src="assets/js/translate.js"></script>
+
+<!-- Google Translate API -->
+<script>
+function googleTranslateElementInit() {
+
+    new google.translate.TranslateElement(
+        {
+            pageLanguage: 'en',
+            includedLanguages: 'en,si,ta',
+            autoDisplay: false
+        },
+        'google_translate_element'
+    );
+
+}
+</script>
+
+<script
+src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
+</script>
+      <!-- Nav Right: Profile + Login + Toggle grouped together -->
+      <div class="nav-right">
+        <!-- Login Button -->
+        <a href="login" id="login-btn-link" class="action_btn">Login</a>
+
+        <!-- Profile Area -->
+        <div class="profile-area" id="profile-area" style="display: none;">
+          <div class="profile-btn" id="profile-toggle">
+            <div class="profile-avatar" id="profile-avatar">?</div>
+            <div>
+              <div class="profile-name" id="profile-display-name">Loading...</div>
+              <div class="profile-type" id="profile-display-type">—</div>
+            </div>
+            <i class='bx bx-chevron-down' style="color: rgba(255,255,255,0.5); font-size: 18px;"></i>
+          </div>
+          <div class="profile-dropdown" id="profile-dropdown">
+            <div class="dropdown-header">
+              <div class="dh-name" id="dd-name"></div>
+              <div class="dh-email" id="dd-email"></div>
+              <span class="dh-badge" id="dd-badge"></span>
+            </div>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" href="profile">
+              <i class='bx bxs-user'></i> My Profile
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="#" class="dropdown-item logout" id="logout-btn">
+              <i class='bx bx-log-out'></i> Logout
+            </a>
+          </div>
+        </div>
+
+        <div class="toggle_btn">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="dropdown_menu">
+      <li><a href="/" class="active">Home</a></li>
+      <li><a href="about">About</a></li>
+      <li id="find-work-link-mobile"><a href="jobs">Find Work</a></li>
+      <li id="post-job-link-mobile"><a href="post">Post a Job</a></li>
+      <li id="login-btn-link-mobile" style="padding: 15px 0; border-bottom: none;"><a href="login"
+          style="background-color: rgb(150, 150, 245); color: #fff; margin: 0 auto; width: 80%; padding: 0.8rem 0; border-radius: 20px; text-align: center; font-weight: bold; display: block;">Login</a>
+      </li>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="reviews-hero">
+    <div class="reviews-hero-content">
+      <h1>What our <span class="accent-text">Users Say</span></h1>
+      <p>Real feedback from homeowners, freelancers, and businesses who trust Elinker.</p>
+      <button class="write-review-btn" id="openPopupBtn"><i class="fa-solid fa-pen"></i> Write a Review</button>
+    </div>
+  </section>
+
+
+  <!-- Review Modal -->
+  <div class="modal-overlay" id="reviewModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Leave a Review</h2>
+        <span class="close-modal" id="closeModalBtn">&times;</span>
+      </div>
+      <form id="reviewForm">
+        <div class="star-rating-input">
+          <input type="radio" id="star5" name="rating" value="5" required>
+          <label for="star5" title="5 stars"><i class="fa-solid fa-star"></i></label>
+          <input type="radio" id="star4" name="rating" value="4">
+          <label for="star4" title="4 stars"><i class="fa-solid fa-star"></i></label>
+          <input type="radio" id="star3" name="rating" value="3">
+          <label for="star3" title="3 stars"><i class="fa-solid fa-star"></i></label>
+          <input type="radio" id="star2" name="rating" value="2">
+          <label for="star2" title="2 stars"><i class="fa-solid fa-star"></i></label>
+          <input type="radio" id="star1" name="rating" value="1">
+          <label for="star1" title="1 star"><i class="fa-solid fa-star"></i></label>
+        </div>
+        <textarea id="reviewText" placeholder="Share details of your own experience at Elinker..." required></textarea>
+        <button type="submit" class="submit-review-btn">Submit Review</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======== FOOTER ======== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand-col">
+        <div class="footer-logo"><span>E</span>linker</div>
+        <p class="footer-brand-desc">Connecting skills to opportunities across Sri Lanka. Get things done faster,
+          smarter, and safer.</p>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com/people/Elinker/61589948837944/?rdid=wT5mrqWTJqmsZbTL&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1GpbHXrqwm%2F" class="fsocial-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://api.whatsapp.com/send/?phone=%2B94762284597&text&type=phone_number&app_absent=0" class="fsocial-icon"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://www.linkedin.com/company/elinkersrilankajobs/home/" class="fsocial-icon"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://www.instagram.com/elinker_jobs/" class="fsocial-icon"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-links-col">
+        <h5 class="footer-col-title">Quick Links</h5>
+        <ul class="footer-nav">
+          <li><a href="about"><i class="fa-solid fa-chevron-right"></i> About</a></li>
+          <li><a href="jobs"><i class="fa-solid fa-chevron-right"></i> Find Work</a></li>
+          <li id="post-job-link-footer"><a href="post"><i class="fa-solid fa-chevron-right"></i> Post a Job</a>
+          </li>
+          <li><a href="reviews"><i class="fa-solid fa-chevron-right"></i> Reviews</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h5 class="footer-col-title">Support</h5>
+        <ul class="footer-nav">
+          <li><a href="help"><i class="fa-solid fa-chevron-right"></i> Help Center</a></li>
+          <li><a href="#"><i class="fa-solid fa-chevron-right"></i> Privacy Policy</a></li>
+          <li><a href="#"><i class="fa-solid fa-chevron-right"></i> Terms of Service</a></li>
+          <li><a href="help"><i class="fa-solid fa-chevron-right"></i> Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact-col">
+        <h5 class="footer-col-title">Contact</h5>
+        <div class="footer-contact-item"><i class="fa-solid fa-envelope"></i> support@elinker.lk</div>
+        <div class="footer-contact-item"><i class="fa-solid fa-phone"></i> +94 76 228 4597</div>
+        <div class="footer-contact-item"><i class="fa-solid fa-location-dot"></i> Sri Lanka</div>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      <p>© 2026 <strong>Elinker</strong>. All rights reserved. Built with ❤️ in Sri Lanka.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase-init.js"></script>
+  <script src="assets/js/script.js"></script>
+  <script src="assets/js/reviews.js"></script>
+</body>
+
+</html>
+

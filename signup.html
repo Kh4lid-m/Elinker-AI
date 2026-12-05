@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Elinker</title>
+  <link rel="icon" type="image/png" href="/assets/images/favico.png">
+    <link rel="stylesheet" href="assets/css/signup.css">
+    <link rel="stylesheet" href="assets/css/toast.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+    <div id="page-content" style="display: none;">
+        <div class="container">
+      <a href="login" class="back-btn">⬅ Back</a>
+  <h1>Create your account</h1>
+  <p class="subtitle">Join Elinker to find work or post jobs</p>
+
+  <div class="card">
+
+    <!-- Toggle -->
+    <div class="toggle">
+        
+      <div class="option active" id="findWork"><img src="assets/images/jobb.webp" alt=""><h3>Find Work</h3></div>
+      <div class="option" id="postJobs"><img src="assets/images/jobjobe.webp" alt=""><h3>Post Jobs</h3></div>
+    </div>
+
+    <!-- Form -->
+    <form>
+      <div class="grid">
+      <div class="grid">
+        <div style="display:flex; flex-direction:column; position:relative;"><input type="text" id="prof-fullname" placeholder="Full Name"></div>
+        <div style="display:flex; flex-direction:column; position:relative;"><input type="text" id="prof-phone" placeholder="Phone Number"></div>
+      </div>
+
+      <div class="grid">
+        <div style="display:flex; flex-direction:column; position:relative;">
+          <select id="prof-gender">
+            <option value="" disabled selected>Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+          </select>
+        </div>
+
+        <div style="display:flex; flex-direction:column; position:relative;">
+          <input placeholder="NIC Number" id="prof-nic" type="text" maxlength="12">
+        </div>
+      </div>
+
+      <div class="grid">
+        <div style="display:flex; flex-direction:column; position:relative;">
+          <select id="prof-province">
+            <option value="" disabled selected>Select Province</option>
+          </select>
+        </div>
+        <div style="display:flex; flex-direction:column; position:relative;">
+          <select id="prof-district" disabled>
+            <option value="" disabled selected>Select District</option>
+          </select>
+        </div>
+        <div style="display:flex; flex-direction:column; position:relative;">
+          <select id="prof-city" disabled>
+            <option value="" disabled selected>Select City</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Skills Section -->
+      <div id="skillsSection" class="hidden">
+        <p class="label" style="text-transform: uppercase;">Skills & Categories</p>
+        <div class="skills-container" id="skills-container">
+          <div class="skill-chip">ICT Based Skills</div>
+          <div class="skill-chip">Academic/Educational Skills</div>
+          <div class="skill-chip">Manpower Based Skills</div>
+          <div class="skill-chip">Technical based skills</div>
+          <div class="skill-chip">Others</div>
+        </div>
+      </div>
+
+      <!-- Business Section -->
+      <div id="businessSection" class="hidden">
+        <p class="label">Business Information</p>
+
+        <div class="toggle-small">
+          <button type="button" id="individualBtn" class="active">No / Individual</button>
+          <button type="button" id="registeredBtn">Yes, Registered</button>
+        </div>
+
+<input type="text" id="businessName" placeholder="Business Name (Optional)" class="hidden">     
+ </div>
+
+<div class="agreement-container" style="margin: 20px 0; text-align: center;">
+  <label style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; width: 100%;">
+    <input type="checkbox" id="agree" class="agreement" style="width: auto; margin:0;">
+    <span style="font-size: 14px; font-weight: normal; color: #cbd5e1; display: inline-block;">
+      I agree to the <a href="#" style="color:#0ef; text-decoration: none;">Terms & Data Policy</a>
+    </span>
+  </label>
+</div>
+
+<button type="submit" id="submitBtn" class="btn">Continue →</button>
+
+        </form>
+      </div>
+    </div>
+  </div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/srilanka-locations.js"></script>
+  <script src="assets/js/supabase-init.js"></script>
+
+  <script src="assets/js/signup.js"></script>
+
+</body>
+</html>
+
