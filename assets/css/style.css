@@ -1860,35 +1860,3 @@ blockquote {
 
 
 
-/* Elinker AI assistant enhancements */
-.chat-header .title { 
-  font-size: 0.95rem; 
-  letter-spacing: 0.1px; 
-}
-.chat-header .status { 
-  color: #e5eaff; 
-}
-.ai-typing { 
-  color: #334155 !important; 
-  font-style: italic; 
-  opacity: .8; 
-}
-.chat-input input:disabled { 
-  opacity: .65; 
-  cursor: wait; 
-}
-.chat-panel { 
-  backdrop-filter: blur(12px); 
-}
-@media (max-width: 480px) {
-  .chat-panel { right: 12px; 
-    bottom: 82px; 
-    width: calc(100vw - 24px); 
-    max-width: none; 
-    height: min(70vh, 520px); 
-  }
-  .chat-toggle { 
-    right: 16px; 
-    bottom: 16px; 
-  }
-}
